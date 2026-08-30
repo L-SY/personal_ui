@@ -3,235 +3,237 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="A static UI showcase for a calm, high-density laboratory workspace.">
-  <title>Personal UI — Laboratory Workspace</title>
+  <meta name="description" content="A calm, high-density starter template for small tools and personal ideas.">
+  <title>Personal UI — Starter Template</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <div id="app-shell">
-    <aside class="sidebar">
-      <div class="brand">
-        <strong>Personal UI</strong>
-        <span>实验室工作台设计语言</span>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand-block">
+        <div class="brand-mark" aria-hidden="true">P</div>
+        <div>
+          <strong data-config="name">New Idea</strong>
+          <span data-config="subtitle">Personal workspace</span>
+        </div>
       </div>
 
-      <div class="sidebar-divider"></div>
-
       <nav class="primary-nav" aria-label="主要页面">
-        <button class="nav-button is-active" data-page="overview">流程总览</button>
-        <button class="nav-button" data-page="entry">数据录入</button>
-        <button class="nav-button" data-page="control">设备控制</button>
-        <button class="nav-button" data-page="analysis">数据分析</button>
+        <button class="nav-item is-active" data-page="overview"><span class="nav-icon" aria-hidden="true">01</span><span>概览</span></button>
+        <button class="nav-item" data-page="workspace"><span class="nav-icon" aria-hidden="true">02</span><span>工作区</span></button>
+        <button class="nav-item" data-page="records"><span class="nav-icon" aria-hidden="true">03</span><span>记录</span><small id="nav-record-count">6</small></button>
+        <button class="nav-item" data-page="settings"><span class="nav-icon" aria-hidden="true">04</span><span>设置</span></button>
       </nav>
 
-      <section class="workflow-rail" aria-label="工艺流程">
-        <div class="rail-title">工艺流程</div>
-        <button class="workflow-step is-planned" data-message="原料入库为预留模块">
-          <span class="step-index">1</span><span>原料入库</span><small>预留</small>
-        </button>
-        <button class="workflow-step is-current" data-page="entry">
-          <span class="step-index">2</span><span>原料检测</span><small>当前</small>
-        </button>
-        <button class="workflow-step is-enabled" data-page="control">
-          <span class="step-index">3</span><span>表面处理</span><small>当前</small>
-        </button>
-        <button class="workflow-step is-planned" data-message="轮廓裁切为预留模块">
-          <span class="step-index">4</span><span>轮廓裁切</span><small>预留</small>
-        </button>
-        <button class="workflow-step is-planned" data-message="折痕加工为预留模块">
-          <span class="step-index">5</span><span>折痕加工</span><small>预留</small>
-        </button>
-        <button class="workflow-step is-planned" data-message="复合粘接为预留模块">
-          <span class="step-index">6</span><span>复合粘接</span><small>预留</small>
-        </button>
-        <button class="workflow-step is-planned" data-message="折叠封箱为预留模块">
-          <span class="step-index">7</span><span>折叠封箱</span><small>预留</small>
-        </button>
-      </section>
+      <div class="sidebar-section">
+        <div class="sidebar-label">CURRENT SPACE</div>
+        <div class="space-card">
+          <span class="status-dot"></span>
+          <div><strong data-config="name">New Idea</strong><span>本地静态模板</span></div>
+        </div>
+      </div>
 
       <div class="sidebar-spacer"></div>
-      <div class="version-box">UI DEMO<br>static / no backend</div>
+      <div class="template-note"><span>STARTER TEMPLATE</span><code>no build / no backend</code></div>
     </aside>
 
+    <button class="sidebar-backdrop" id="sidebar-backdrop" aria-label="关闭导航"></button>
+
     <main class="workspace">
+      <div class="mobile-bar">
+        <button class="icon-button" id="menu-button" aria-label="打开导航">☰</button>
+        <strong data-config="name">New Idea</strong><span></span>
+      </div>
+
       <section class="page is-active" id="page-overview">
         <header class="page-header">
           <div>
-            <div class="eyebrow">PERSONAL UI / OVERVIEW</div>
-            <h1>材料生命周期</h1>
-            <p>从原料到成品的工艺流程入口</p>
+            <div class="eyebrow" data-config="eyebrow">PERSONAL UI / STARTER</div>
+            <h1 data-config="name">New Idea</h1>
+            <p data-config="description">A calm workspace for shaping small projects.</p>
           </div>
-          <span class="demo-badge">静态 UI 展示</span>
+          <div class="header-actions">
+            <button class="button secondary" data-toast="模板内容已刷新">刷新</button>
+            <button class="button primary" data-open-dialog>新建记录</button>
+          </div>
         </header>
-        <div class="page-divider"></div>
 
-        <div class="overview-body">
-          <div class="overview-grid">
-            <article class="overview-card" data-message="原料入库待接入">
-              <div class="overview-cover placeholder"><span>拖入图片</span><button>上传</button></div>
-              <div class="overview-card-body"><div><h2>原料入库</h2><p>记录板材来源、批次和基础信息。</p></div><span class="status">待接入</span></div>
+        <div class="page-body overview-layout">
+          <section class="metric-strip" aria-label="项目摘要">
+            <article class="metric-cell"><span>当前状态</span><strong><i class="status-dot"></i><span data-config="status">进行中</span></strong><small>保持下一步清晰</small></article>
+            <article class="metric-cell"><span>开放事项</span><strong class="mono" id="open-count">4</strong><small>来自当前记录</small></article>
+            <article class="metric-cell"><span>完成进度</span><strong class="mono" data-config="progressLabel">36%</strong><small data-config="updated">今天更新</small></article>
+          </section>
+
+          <div class="content-grid">
+            <article class="panel span-2">
+              <div class="panel-header">
+                <div><span class="section-kicker">PROJECT BRIEF</span><h2>项目简述</h2></div>
+                <button class="text-button" data-page="settings">编辑</button>
+              </div>
+              <p class="brief-copy" data-config="brief">用一句话说明这个想法解决什么问题，以及它为什么值得继续。</p>
+              <dl class="brief-grid">
+                <div><dt>对象</dt><dd data-config="audience">你自己或一小组使用者</dd></div>
+                <div><dt>形式</dt><dd data-config="format">轻量网页工具</dd></div>
+                <div><dt>边界</dt><dd data-config="scope">先完成最小可用版本</dd></div>
+              </dl>
             </article>
-            <article class="overview-card is-enabled" data-page="entry">
-              <div class="overview-cover"><img src="assets/material-inspection.png" alt="原料检测结构示意"><button>上传</button></div>
-              <div class="overview-card-body"><div><h2>原料检测</h2><p>记录板材基础参数、机械性能和检测图片。</p></div><span class="status is-active">已接入</span></div>
+
+            <article class="panel next-panel">
+              <div class="panel-header compact"><span class="section-kicker">NEXT STEP</span><span class="soft-badge">优先</span></div>
+              <h2 data-config="nextStep">确定第一个可验证的功能</h2>
+              <p>下一步应该足够小，并且完成后能够得到明确反馈。</p>
+              <button class="button secondary full-width" data-page="workspace">进入工作区</button>
             </article>
-            <article class="overview-card is-enabled" data-page="control">
-              <div class="overview-cover"><img src="assets/surface-treatment.png" alt="表面处理设备示意"><button>上传</button></div>
-              <div class="overview-card-body"><div><h2>表面处理</h2><p>控制加热、传送和压实过程，记录关键工艺参数。</p></div><span class="status is-active">已接入</span></div>
+
+            <article class="panel span-2 records-preview">
+              <div class="panel-header">
+                <div><span class="section-kicker">RECENT ITEMS</span><h2>最近记录</h2></div>
+                <button class="text-button" data-page="records">查看全部</button>
+              </div>
+              <div class="table-wrap compact-table">
+                <table><thead><tr><th>编号</th><th>事项</th><th>类型</th><th>状态</th><th>更新</th></tr></thead><tbody id="recent-records"></tbody></table>
+              </div>
             </article>
-            <article class="overview-card" data-message="轮廓裁切待接入">
-              <div class="overview-cover placeholder"><span>拖入图片</span><button>上传</button></div>
-              <div class="overview-card-body"><div><h2>轮廓裁切</h2><p>根据结构设计裁出材料外轮廓。</p></div><span class="status">待接入</span></div>
-            </article>
-            <article class="overview-card" data-message="折痕加工待接入">
-              <div class="overview-cover placeholder"><span>拖入图片</span><button>上传</button></div>
-              <div class="overview-card-body"><div><h2>折痕加工</h2><p>加工弯折位置并记录回弹表现。</p></div><span class="status">待接入</span></div>
-            </article>
-            <article class="overview-card" data-message="复合粘接待接入">
-              <div class="overview-cover placeholder"><span>拖入图片</span><button>上传</button></div>
-              <div class="overview-card-body"><div><h2>复合粘接</h2><p>记录材料、压力和加热条件。</p></div><span class="status">待接入</span></div>
-            </article>
-            <article class="overview-card" data-message="折叠封箱待接入">
-              <div class="overview-cover placeholder"><span>拖入图片</span><button>上传</button></div>
-              <div class="overview-card-body"><div><h2>折叠封箱</h2><p>完成折叠、封合与最终状态记录。</p></div><span class="status">待接入</span></div>
-            </article>
-            <article class="overview-card is-enabled" data-page="analysis">
-              <div class="overview-cover placeholder"><span>数据视图</span></div>
-              <div class="overview-card-body"><div><h2>数据分析</h2><p>筛选、比较并分析材料与加工记录。</p></div><span class="status is-active">已接入</span></div>
+
+            <article class="panel progress-panel">
+              <div class="panel-header compact"><div><span class="section-kicker">PROGRESS</span><h2>当前进度</h2></div><strong class="mono" data-config="progressLabel">36%</strong></div>
+              <div class="progress-track"><span data-config-width="progress"></span></div>
+              <ul class="check-list">
+                <li class="is-done"><span>定义问题</span><small>完成</small></li>
+                <li class="is-done"><span>整理参考</span><small>完成</small></li>
+                <li><span>制作原型</span><small>进行中</small></li>
+                <li><span>收集反馈</span><small>未开始</small></li>
+              </ul>
             </article>
           </div>
         </div>
       </section>
 
-      <section class="page" id="page-entry">
+      <section class="page" id="page-workspace">
         <header class="page-header">
-          <div><h1>新建记录</h1><p class="mono">填写下方字段后自动生成完整 ID</p></div>
-          <button class="button primary" data-toast="演示记录已保存">保存记录</button>
+          <div><div class="eyebrow">WORKSPACE / EDIT</div><h1>工作区</h1><p>连续录入、少弹窗，让想法保持在一个上下文里。</p></div>
+          <div class="header-actions"><span class="save-state">所有更改仅保存在当前页面</span><button class="button primary" data-save-form>保存草稿</button></div>
         </header>
-        <div class="page-divider"></div>
-        <div class="section-tabs">
-          <button class="section-tab is-active" data-entry-section="raw">原始材料</button>
-          <button class="section-tab surface" data-entry-section="surface">表面处理后</button>
-        </div>
 
-        <div class="scroll-body form-content" id="entry-raw">
-          <div class="section-heading"><span>基本信息</span><i></i></div>
-          <div class="form-row">
-            <label class="field"><span>编号</span><input value="0001"></label>
-            <label class="field"><span>来料日期</span><input type="date" value="2026-07-17"></label>
-            <label class="field"><span>检测日期</span><input type="date" value="2026-07-17"></label>
-            <label class="field"><span>收藏</span><button class="star-button" aria-label="收藏">☆</button></label>
-          </div>
+        <form class="page-body form-layout" id="workspace-form">
+          <section class="form-section">
+            <div class="section-heading"><span>基本信息</span><i></i></div>
+            <div class="form-grid cols-3">
+              <label class="field span-2"><span>标题</span><input value="第一个可验证的功能"></label>
+              <label class="field"><span>状态</span><select><option>待处理</option><option selected>进行中</option><option>已完成</option></select></label>
+              <label class="field"><span>负责人</span><input value="You"></label>
+              <label class="field"><span>目标日期</span><input type="date" value="2026-09-05"></label>
+              <label class="field"><span>优先级</span><select><option selected>高</option><option>中</option><option>低</option></select></label>
+            </div>
+          </section>
 
-          <div class="section-heading"><span>厂家标称</span><i></i></div>
-          <div class="form-row">
-            <label class="field"><span>发泡倍率</span><select><option>10</option><option selected>15</option><option>20</option></select></label>
-            <label class="field wide"><span>原始板尺寸</span><select><option selected>1200 × 800 × 12</option><option>1300 × 450 × 6</option></select></label>
-          </div>
+          <section class="form-section">
+            <div class="section-heading"><span>目标与判断标准</span><i></i></div>
+            <div class="form-grid cols-2">
+              <label class="field"><span>要解决的问题</span><textarea rows="7">描述当前最具体的问题，不要一次覆盖整个产品。</textarea></label>
+              <label class="field"><span>完成的判断标准</span><textarea rows="7">写下可以观察或验证的结果，例如完成一次真实流程。</textarea></label>
+            </div>
+          </section>
 
-          <div class="section-heading"><span>测量参数</span><i></i></div>
-          <div class="measurement-grid">
-            <label class="measurement"><strong>重量</strong><small>g</small><input type="number" value="1.540" step="0.001"></label>
-            <label class="measurement"><strong>厚度</strong><small>mm</small><input type="number" value="10.026" step="0.001"></label>
-            <label class="measurement"><strong>光滑面硬度</strong><small>HC</small><input type="number" value="70.0" step="0.1"></label>
-            <label class="measurement"><strong>粗糙面硬度</strong><small>HC</small><input type="number" value="68.5" step="0.1"></label>
-            <label class="measurement"><strong>边压压溃力</strong><small>N</small><input type="number" value="5.28" step="0.01"></label>
-            <div class="measurement computed"><strong>密度</strong><small>g/cm³</small><output>0.0642</output></div>
-          </div>
+          <section class="form-section">
+            <div class="section-heading"><span>关键参数</span><i></i></div>
+            <div class="parameter-grid">
+              <label class="parameter"><strong>时间预算</strong><small>day</small><input type="number" value="3"></label>
+              <label class="parameter"><strong>核心页面</strong><small>count</small><input type="number" value="2"></label>
+              <label class="parameter"><strong>测试对象</strong><small>people</small><input type="number" value="3"></label>
+              <div class="parameter computed"><strong>当前版本</strong><small>release</small><output>0.1</output></div>
+            </div>
+          </section>
 
-          <div class="section-heading"><span>检测图片</span><i></i></div>
-          <div class="upload-grid">
-            <div class="upload-card"><strong>光滑面</strong><div class="upload-canvas">点击或拖入图片</div><button class="button secondary" data-toast="这是静态 UI 演示">选择图片</button></div>
-            <div class="upload-card"><strong>粗糙面</strong><div class="upload-canvas">点击或拖入图片</div><button class="button secondary" data-toast="这是静态 UI 演示">选择图片</button></div>
-          </div>
-        </div>
-
-        <div class="scroll-body form-content is-hidden" id="entry-surface">
-          <div class="surface-banner">表面处理参数</div>
-          <div class="section-heading"><span>工艺参数组</span><i></i></div>
-          <div class="form-row">
-            <label class="field wide"><span>参数组</span><select><option>标准 180°C / 5 m·min⁻¹</option></select></label>
-            <label class="field"><span>处理日期</span><input type="date" value="2026-07-17"></label>
-          </div>
-          <div class="section-heading"><span>处理后测量</span><i></i></div>
-          <div class="measurement-grid">
-            <label class="measurement"><strong>第一次厚度</strong><small>mm</small><input value="5.32"></label>
-            <label class="measurement"><strong>第二次厚度</strong><small>mm</small><input value="3.78"></label>
-            <label class="measurement"><strong>处理后边压</strong><small>N</small><input value="4.90"></label>
-          </div>
-        </div>
+          <section class="form-section">
+            <div class="section-heading"><span>补充材料</span><i></i></div>
+            <div class="attachment-placeholder">
+              <div class="attachment-icon">＋</div>
+              <div><strong>添加文件或链接</strong><p>这里可以替换为你的上传、引用或附件功能。</p></div>
+              <button type="button" class="button secondary" data-toast="静态模板未连接文件服务">选择文件</button>
+            </div>
+          </section>
+        </form>
       </section>
 
-      <section class="page" id="page-control">
-        <header class="page-header">
-          <div><h1>加工控制</h1><p>设备参数与实时状态</p></div>
-          <div class="header-actions"><button class="button secondary" data-toast="参数组已保存">保存参数组</button><button class="button primary" data-toast="演示记录已保存">保存记录</button></div>
+      <section class="page" id="page-records">
+        <header class="page-header compact-header">
+          <div><div class="eyebrow">RECORDS / ALL</div><h1>记录 <span id="record-count">6</span></h1></div>
+          <div class="header-actions"><button class="button secondary" data-toast="静态模板未连接导出服务">导出</button><button class="button primary" data-open-dialog>新建记录</button></div>
         </header>
-        <div class="control-toolbar">
-          <span class="connection"><i></i>未连接</span>
-          <select><option>无可用端口</option></select>
-          <button class="button secondary" data-toast="已扫描端口">扫描</button>
-          <button class="button secondary" data-toast="静态演示不连接真实设备">连接</button>
-          <span class="toolbar-separator"></span>
-          <button class="button primary" data-toast="加工演示已开始">开启加工</button>
-          <button class="button secondary" data-toast="加工演示已停止">停止加工</button>
-        </div>
 
-        <div class="scroll-body control-body">
-          <div class="compact-fields">
-            <label class="field"><span>编号</span><input value="0001"></label>
-            <label class="field"><span>处理日期</span><input type="date" value="2026-07-17"></label>
-            <label class="field wide"><span>工艺参数组</span><select><option>标准工艺 A</option></select></label>
+        <div class="filter-toolbar">
+          <label class="search-field"><span aria-hidden="true">⌕</span><input id="record-search" placeholder="搜索标题、编号或类型"></label>
+          <div class="filter-chips" aria-label="状态筛选">
+            <button class="filter-chip is-active" data-filter="全部">全部</button><button class="filter-chip" data-filter="进行中">进行中</button><button class="filter-chip" data-filter="待处理">待处理</button><button class="filter-chip" data-filter="已完成">已完成</button>
           </div>
-
-          <section class="machine-panel"><div class="machine-title">A 面温度（TF01–TF16）</div><div class="bulk-controls"><input value="180"><button>全部设置</button><select><option>第 1 行</option></select><button>设置行</button></div><div class="temperature-grid" id="temperature-a"></div></section>
-          <section class="machine-panel"><div class="machine-title">B 面温度（TF17–TF32）</div><div class="bulk-controls"><input value="180"><button>全部设置</button><select><option>第 1 列</option></select><button>设置列</button></div><div class="temperature-grid" id="temperature-b"></div></section>
-
-          <div class="control-grid">
-            <section class="control-card"><h2>电机控制</h2><label>特氟龙带 <span class="mono">BS01–02</span></label><div><input value="5.0"><button>启动</button></div><label>冷水辊 <span class="mono">RS01–04</span></label><div><input value="5.0"><button>启动</button></div></section>
-            <section class="control-card"><h2>间隙设定</h2><div class="stepper-row"><span>进料端</span><button>−0.1</button><output>—</output><button>+0.1</button></div><div class="stepper-row"><span>出料端</span><button>−0.1</button><output>—</output><button>+0.1</button></div></section>
-            <section class="control-card"><h2>运行摘要</h2><div class="summary-row"><span>设定温度</span><strong class="mono">180 °C</strong></div><div class="summary-row"><span>传送速度</span><strong class="mono">5.0 m/min</strong></div><div class="summary-row"><span>实时功率</span><strong class="mono muted">—</strong></div></section>
-          </div>
+          <button class="button ghost" id="clear-filter">清除</button>
         </div>
-      </section>
 
-      <section class="page" id="page-analysis">
-        <header class="page-header analysis-header">
-          <div><h1>数据分析 <span>共 126 条</span></h1></div>
-          <div class="header-actions"><button class="button secondary" data-toast="这是静态 UI 演示">导入 Excel</button><button class="button secondary" data-toast="这是静态 UI 演示">导出 Excel</button><button class="button secondary" data-toast="数据已刷新">刷新</button></div>
-        </header>
-        <div class="filter-bar">
-          <div class="filter-row"><span>时间范围</span><button class="filter-chip is-active">全部</button><button class="filter-chip">今日</button><button class="filter-chip">本周</button><button class="filter-chip">本月</button><input type="date" value="2026-07-17"><span>至</span><input type="date" value="2026-07-17"><button class="button primary small" data-toast="筛选已应用">应用</button></div>
-          <div class="filter-row secondary-row"><span>筛选</span><div class="filter-line"></div><button class="button ghost" data-toast="筛选已清除">清除</button><button class="button ghost" data-toast="已添加筛选条件">＋ 添加条件</button></div>
-        </div>
-        <div class="view-tabs"><button class="view-tab is-active" data-view="table">数据表格</button><button class="view-tab" data-view="charts">趋势图表</button></div>
-
-        <div class="analysis-view is-active" id="analysis-table">
-          <div class="table-wrap">
+        <div class="records-body">
+          <div class="table-wrap full-table">
             <table>
-              <thead><tr><th><input type="checkbox" aria-label="全选"></th><th>★</th><th>ID</th><th>完整 ID</th><th>编号</th><th>来料日期</th><th>发泡倍率</th><th>原始板尺寸</th><th>重量 (g)</th><th>厚度 (mm)</th><th>密度 (g/cm³)</th><th>硬度 (HC)</th></tr></thead>
-              <tbody id="records-body"></tbody>
+              <thead><tr><th class="select-cell"><input type="checkbox" aria-label="选择全部"></th><th>编号</th><th>事项</th><th>类型</th><th>状态</th><th>负责人</th><th>更新时间</th><th></th></tr></thead>
+              <tbody id="records-table"></tbody>
             </table>
+            <div class="empty-state is-hidden" id="empty-state"><strong>没有匹配的记录</strong><span>尝试清除筛选条件或更换关键词。</span></div>
           </div>
         </div>
+      </section>
 
-        <div class="analysis-view" id="analysis-charts">
-          <aside class="chart-sidebar">
-            <h2>显示指标</h2>
-            <label><input type="checkbox" checked><i style="--swatch:#4263eb"></i>密度</label>
-            <label><input type="checkbox" checked><i style="--swatch:#862e9c"></i>厚度</label>
-            <label><input type="checkbox" checked><i style="--swatch:#c2255c"></i>光滑面硬度</label>
-            <label><input type="checkbox" checked><i style="--swatch:#e8590c"></i>粗糙面硬度</label>
-            <div class="chart-side-divider"></div>
-            <h2>参考线</h2>
-            <label><input type="checkbox" checked>历史最高</label>
-            <label><input type="checkbox" checked>历史最低</label>
-          </aside>
-          <div class="chart-grid" id="chart-grid"></div>
+      <section class="page" id="page-settings">
+        <header class="page-header">
+          <div><div class="eyebrow">TEMPLATE / SETTINGS</div><h1>模板设置</h1><p>集中展示最常需要替换的项目内容和视觉变量。</p></div>
+          <button class="button primary" data-toast="这是静态演示；请在 app.js 中保存配置">保存设置</button>
+        </header>
+
+        <div class="page-body settings-layout">
+          <section class="panel settings-panel">
+            <div class="panel-header"><div><span class="section-kicker">PROJECT</span><h2>项目信息</h2></div></div>
+            <div class="settings-fields">
+              <label class="field"><span>项目名称</span><input data-setting="name" value="New Idea"></label>
+              <label class="field"><span>一句话说明</span><input data-setting="description" value="A calm workspace for shaping small projects."></label>
+              <label class="field"><span>当前状态</span><select data-setting="status"><option selected>进行中</option><option>暂停</option><option>已完成</option></select></label>
+            </div>
+            <p class="helper-text">正式使用时，在 <code>app.js</code> 顶部修改 <code>TEMPLATE_CONFIG</code>。这里的输入只用于预览。</p>
+          </section>
+
+          <section class="panel settings-panel">
+            <div class="panel-header"><div><span class="section-kicker">APPEARANCE</span><h2>视觉基线</h2></div></div>
+            <div class="token-grid">
+              <div><i style="--swatch:#ffffff"></i><span>Canvas</span><code>#FFFFFF</code></div>
+              <div><i style="--swatch:#f7f7f5"></i><span>Sidebar</span><code>#F7F7F5</code></div>
+              <div><i style="--swatch:#e3e3e0"></i><span>Border</span><code>#E3E3E0</code></div>
+              <div><i data-accent-swatch style="--swatch:#3b5bdb"></i><span>Accent</span><code data-accent-code>#3B5BDB</code></div>
+            </div>
+            <label class="field color-field"><span>强调色</span><input type="color" id="accent-picker" value="#3b5bdb"><code id="accent-value">#3B5BDB</code></label>
+          </section>
+
+          <section class="panel settings-panel span-2">
+            <div class="panel-header"><div><span class="section-kicker">ADAPTATION</span><h2>开始一个新项目</h2></div></div>
+            <ol class="adaptation-list">
+              <li><span>01</span><div><strong>修改配置</strong><p>在 <code>app.js</code> 顶部替换名称、描述、项目简述、进度和演示记录。</p></div></li>
+              <li><span>02</span><div><strong>重命名页面</strong><p>在 <code>index.html</code> 中保留需要的页面，删除不适合当前想法的部分。</p></div></li>
+              <li><span>03</span><div><strong>接入真实逻辑</strong><p>用你的 API、数据库或本地逻辑替换 Toast 和内存数据。</p></div></li>
+            </ol>
+          </section>
         </div>
       </section>
     </main>
   </div>
+
+  <dialog class="record-dialog" id="record-dialog">
+    <form method="dialog" id="record-form">
+      <div class="dialog-header"><div><span class="section-kicker">NEW RECORD</span><h2>新建记录</h2></div><button class="icon-button" value="cancel" aria-label="关闭">×</button></div>
+      <div class="dialog-fields">
+        <label class="field"><span>事项</span><input name="title" required placeholder="例如：完成首版原型"></label>
+        <label class="field"><span>类型</span><select name="type"><option>任务</option><option>研究</option><option>设计</option><option>备注</option></select></label>
+        <label class="field"><span>状态</span><select name="status"><option>待处理</option><option>进行中</option><option>已完成</option></select></label>
+      </div>
+      <div class="dialog-actions"><button class="button secondary" value="cancel">取消</button><button class="button primary" value="default" id="create-record">创建记录</button></div>
+    </form>
+  </dialog>
 
   <div class="toast" role="status" aria-live="polite"></div>
   <script src="app.js"></script>
